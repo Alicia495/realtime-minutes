@@ -1,4 +1,4 @@
-FROM nvidia/cuda:12.1.1-cudnn8-runtime-ubuntu22.04
+FROM nvidia/cuda:12.1.1-cudnn8-devel-ubuntu22.04
 
 # Avoid timezone prompts during package installation
 ENV DEBIAN_FRONTEND=noninteractive
@@ -25,6 +25,16 @@ RUN apt-get update && apt-get install -y curl \
 
 COPY requirements.txt .
 RUN pip install --no-cache-dir -r requirements.txt
+
+# Download Moonshine Japanese model at build time
+ENV MOONSHINE_VOICE_CACHE=/app/models
+RUN python -m moonshine_voice.download --language ja
+
+# Download Whisper models (original and Faster Whisper) at build time
+# Needs huggingface_hub for faster-whisper and whisper to download the original weights.
+RUN pip install --no-cache-dir huggingface_hub openai-whisper && \
+    python -c "from huggingface_hub import snapshot_download; snapshot_download('Systran/faster-whisper-large-v3')" && \
+    python -c "import whisper; whisper._download(whisper._MODELS['large-v3'], '/root/.cache/whisper', False)"
 
 COPY . .
 

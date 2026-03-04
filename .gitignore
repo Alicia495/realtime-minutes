@@ -23,3 +23,10 @@ Thumbs.db
 # Environment
 .env
 .env.local
+
+# SSL Certificates (自己署名証明書 - gitに含めない)
+nginx/certs/
+
+# References and Large Models
+backend/WhisperLiveKit_ref/
+backend/models/

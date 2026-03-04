@@ -1,8 +1,10 @@
 fastapi==0.111.0
 uvicorn==0.30.1
 websockets==12.0
-whisperlivekit
-litellm==1.40.11
+moonshine-voice
+litellm
 python-multipart==0.0.9
 pydantic==2.7.4
 pydantic-settings==2.3.4
+ffmpeg-python==0.2.0
+whisperlivekit

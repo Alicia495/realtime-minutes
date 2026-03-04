@@ -9,6 +9,8 @@ export default defineConfig({
     host: true, // needed for docker
     watch: {
       usePolling: true,
-    }
+    },
+    hmr: {
+    },
   }
 })
